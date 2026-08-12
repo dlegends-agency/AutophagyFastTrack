@@ -1,0 +1,5 @@
+# SPA fallback for Cloudflare Pages / Netlify.
+# Existing static files (assets, sitemap, robots, images) are served first.
+# Hashed asset misses should 404 — not fall through to index.html.
+/assets/*  /index.html  404
+/*         /index.html  200
