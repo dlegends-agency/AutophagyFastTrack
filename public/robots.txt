@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+
+Disallow: /report-audit
+Disallow: /report-audit/
+
+Sitemap: https://autophagytools.com/sitemap.xml
