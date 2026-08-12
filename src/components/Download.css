@@ -1,0 +1,78 @@
+.download {
+  padding: 100px 0;
+  background: var(--bg);
+}
+
+.download-inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: center;
+}
+
+.download-content {
+  max-width: 480px;
+}
+
+.download-title {
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+  font-weight: 800;
+  line-height: 1.2;
+  margin-bottom: 32px;
+  color: var(--text-primary);
+}
+
+.download-content .store-badges {
+  margin-top: 8px;
+}
+
+.download-phones {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 440px;
+}
+
+.download-phones .phone-left {
+  transform: rotate(-8deg) translateX(20px);
+  z-index: 1;
+}
+
+.download-phones .phone-right {
+  transform: rotate(6deg) translateX(-20px);
+  z-index: 2;
+}
+
+@media (max-width: 768px) {
+  .download-inner {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .download-content {
+    margin: 0 auto;
+  }
+
+  .download-content .store-badges {
+    justify-content: center;
+  }
+
+  .download-phones {
+    min-height: 360px;
+  }
+
+  .download-phones .phone-frame {
+    width: 200px;
+  }
+}
+
+@media (max-width: 480px) {
+  .download-phones .phone-left {
+    display: none;
+  }
+
+  .download-phones .phone-right {
+    transform: none;
+  }
+}

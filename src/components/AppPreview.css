@@ -1,0 +1,139 @@
+.app-preview {
+  padding: 100px 0;
+}
+
+.preview-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 80px;
+}
+
+.preview-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 56px;
+  align-items: center;
+}
+
+.preview-row.reverse {
+  direction: rtl;
+}
+
+.preview-row.reverse > * {
+  direction: ltr;
+}
+
+.preview-visual {
+  position: relative;
+}
+
+.preview-image {
+  width: 100%;
+  aspect-ratio: 4/3;
+  object-fit: cover;
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-md);
+}
+
+.preview-phone {
+  position: absolute;
+  bottom: -20px;
+  right: -12px;
+}
+
+.preview-row.reverse .preview-phone {
+  right: auto;
+  left: -12px;
+}
+
+.preview-phone .phone-frame {
+  width: 180px;
+}
+
+.preview-phone .phone-screen {
+  min-height: 320px;
+}
+
+.preview-phone-image {
+  width: 180px;
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 12px 28px rgba(15, 23, 42, 0.22));
+}
+
+.preview-step {
+  display: block;
+  font-size: 0.8125rem;
+  font-weight: 800;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+
+.preview-label {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--purple);
+  margin-bottom: 12px;
+}
+
+.preview-content h3 {
+  font-size: clamp(1.375rem, 3vw, 1.875rem);
+  font-weight: 800;
+  line-height: 1.25;
+  margin-bottom: 16px;
+  color: var(--text-primary);
+}
+
+.preview-content p {
+  font-size: 1rem;
+  color: var(--text-secondary);
+  line-height: 1.7;
+}
+
+@media (max-width: 768px) {
+  .preview-row,
+  .preview-row.reverse {
+    grid-template-columns: 1fr;
+    direction: ltr;
+    gap: 24px;
+  }
+
+  .preview-visual {
+    max-width: 480px;
+    margin: 0 auto;
+  }
+
+  .preview-phone {
+    position: static;
+    display: flex;
+    justify-content: center;
+    margin-top: -24px;
+  }
+
+  .preview-phone .phone-frame {
+    width: 160px;
+  }
+
+  .preview-phone .phone-screen {
+    min-height: 280px;
+  }
+
+  .preview-phone-image {
+    width: 160px;
+  }
+
+  .preview-rows {
+    gap: 56px;
+  }
+
+  .app-preview {
+    padding: 64px 0;
+  }
+
+  .preview-content h3 {
+    font-size: 1.375rem;
+  }
+}

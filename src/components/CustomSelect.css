@@ -1,0 +1,111 @@
+.custom-select {
+  position: relative;
+  width: 100%;
+}
+
+.custom-select-trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  font-size: 0.9375rem;
+  font-family: inherit;
+  text-align: left;
+  color: var(--text-primary);
+  background: var(--calc-input-bg);
+  border: 1px solid var(--calc-input-border);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.custom-select-trigger:hover {
+  border-color: rgba(123, 47, 190, 0.35);
+}
+
+.custom-select-trigger.open,
+.custom-select-trigger:focus-visible {
+  outline: none;
+  border-color: var(--purple);
+  box-shadow: 0 0 0 3px rgba(123, 47, 190, 0.15);
+}
+
+.custom-select-trigger span {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.custom-select-trigger span.is-placeholder {
+  color: var(--text-muted);
+}
+
+.custom-select-chevron {
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  color: var(--text-muted);
+  transition: transform var(--transition);
+}
+
+.custom-select-trigger.open .custom-select-chevron {
+  transform: rotate(180deg);
+}
+
+.custom-select-menu {
+  position: absolute;
+  z-index: 20;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  max-height: 240px;
+  overflow-y: auto;
+  margin: 0;
+  padding: 6px;
+  list-style: none;
+  background: var(--calc-select-option-bg);
+  border: 1px solid var(--calc-input-border);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-md);
+}
+
+.custom-select-option {
+  padding: 10px 12px;
+  font-size: 0.875rem;
+  color: var(--text-primary);
+  border-radius: calc(var(--radius-sm) - 2px);
+  cursor: pointer;
+  transition: background var(--transition);
+}
+
+.custom-select-option:hover,
+.custom-select-option.focused {
+  background: var(--calc-select-option-hover);
+}
+
+.custom-select-option.selected {
+  background: var(--gradient-soft);
+  color: var(--purple);
+  font-weight: 600;
+}
+
+.custom-select-option.disabled {
+  color: var(--text-muted);
+  cursor: default;
+}
+
+.custom-select-option.disabled:hover {
+  background: transparent;
+}
+
+.custom-select-native {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+  width: 0;
+  height: 0;
+}
