@@ -19,7 +19,7 @@
 
 .legal-updated {
   font-size: 0.875rem;
-  color: var(--text-muted);
+  color: var(--text-secondary);
 }
 
 .legal-content {
@@ -82,6 +82,10 @@
   color: var(--purple);
   font-weight: 600;
   transition: opacity var(--transition);
+}
+
+[data-theme='dark'] .legal-content a {
+  color: #c9a3f5;
 }
 
 .legal-content a:hover {

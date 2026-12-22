@@ -23,31 +23,98 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-P38LNT612Q"></script>
+    <!-- Cookie consent gate (Consent Mode v2, basic mode).
+         Nothing from Google Analytics or Meta Pixel loads until the visitor clicks Accept.
+         The choice is stored in localStorage under dl_cookie_consent_v1; the footer "Cookie settings"
+         button reopens the banner (src/components/CookieBanner). -->
     <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-P38LNT612Q');
+      window.dataLayer = window.dataLayer || []
+      function gtag() {
+        dataLayer.push(arguments)
+      }
+      gtag('consent', 'default', {
+        ad_storage: 'denied',
+        analytics_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied',
+      })
+      ;(function () {
+        var KEY = 'dl_cookie_consent_v1'
+        var GA_ID = 'G-P38LNT612Q'
+        var PIXEL_ID = '847010764649627'
+        function loadTrackers() {
+          if (window.__dlTrackersLoaded) return
+          window.__dlTrackersLoaded = true
+          gtag('consent', 'update', {
+            ad_storage: 'granted',
+            analytics_storage: 'granted',
+            ad_user_data: 'granted',
+            ad_personalization: 'granted',
+          })
+          gtag('js', new Date())
+          gtag('config', GA_ID)
+          var s = document.createElement('script')
+          s.async = true
+          s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID
+          document.head.appendChild(s)
+          !(function (f, b, e, v, n, t, s) {
+            if (f.fbq) return
+            n = f.fbq = function () {
+              n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments)
+            }
+            if (!f._fbq) f._fbq = n
+            n.push = n
+            n.loaded = !0
+            n.version = '2.0'
+            n.queue = []
+            t = b.createElement(e)
+            t.async = !0
+            t.src = v
+            s = b.getElementsByTagName(e)[0]
+            s.parentNode.insertBefore(t, s)
+          })(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js')
+          fbq('init', PIXEL_ID)
+          fbq('track', 'PageView')
+        }
+        function clearTrackerCookies() {
+          var host = location.hostname
+          var domains = ['', host, '.' + host, '.' + host.split('.').slice(-2).join('.')]
+          document.cookie.split(';').forEach(function (c) {
+            var name = c.split('=')[0].trim()
+            if (/^(_ga|_gid|_gat|_fbp|_fbc|fr)/.test(name)) {
+              domains.forEach(function (d) {
+                document.cookie = name + '=; Max-Age=0; path=/' + (d ? '; domain=' + d : '')
+              })
+            }
+          })
+        }
+        window.dlConsent = {
+          get: function () {
+            try {
+              return localStorage.getItem(KEY)
+            } catch (e) {
+              return null
+            }
+          },
+          set: function (value) {
+            try {
+              localStorage.setItem(KEY, value)
+            } catch (e) {}
+            if (value === 'granted') {
+              loadTrackers()
+            } else {
+              clearTrackerCookies()
+              if (window.__dlTrackersLoaded) location.reload()
+            }
+            window.dispatchEvent(new Event('dl-consent-change'))
+          },
+        }
+        if (window.dlConsent.get() === 'granted') loadTrackers()
+      })()
     </script>
-    <!-- Meta Pixel Code -->
-    <script>
-      !function(f,b,e,v,n,t,s)
-      {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-      n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-      if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-      n.queue=[];t=b.createElement(e);t.async=!0;
-      t.src=v;s=b.getElementsByTagName(e)[0];
-      s.parentNode.insertBefore(t,s)}(window, document,'script',
-      'https://connect.facebook.net/en_US/fbevents.js');
-      fbq('init', '847010764649627');
-      fbq('track', 'PageView');
-    </script>
-    <!-- End Meta Pixel Code -->
+    <!-- End cookie consent gate -->
   </head>
   <body>
-    <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=847010764649627&ev=PageView&noscript=1" alt="" /></noscript>
     <script>
       (function () {
         var theme = localStorage.getItem('theme') || 'dark';
