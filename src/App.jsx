@@ -26,6 +26,7 @@ export default function App() {
         {/* Unknown URLs used to render a blank page; send them home instead. */}
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
+      <CookieBanner />
     </BrowserRouter>
   )
 }
