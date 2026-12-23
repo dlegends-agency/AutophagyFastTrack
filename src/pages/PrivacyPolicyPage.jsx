@@ -1,3 +1,4 @@
+import AppDataDisclosure from '../components/AppDataDisclosure'
 import { Link } from 'react-router-dom'
 import Header from '../components/Header'
 import Footer from '../components/Footer'
@@ -17,7 +18,7 @@ export default function PrivacyPolicyPage() {
         <section className="legal-hero">
           <div className="container">
             <h1>Privacy Policy</h1>
-            <p className="legal-updated">Updated: September 25, 2025</p>
+            <p className="legal-updated">Updated: December 22, 2026</p>
           </div>
         </section>
 
@@ -102,25 +103,7 @@ export default function PrivacyPolicyPage() {
               associated information according to this Privacy Policy.
             </p>
 
-            <h2>Cookies and Tracking Technologies</h2>
-
-            <h3>Cookies</h3>
-            <p>
-              Our websites may use cookies to enhance user experience, remember preferences, and
-              track analytics. Cookies do not identify you personally unless you provide information.
-            </p>
-
-            <h3>Web Beacons and Analytics</h3>
-            <p>
-              We may use web beacons or analytics tools (including Google Analytics) to collect data
-              on app and website usage.
-            </p>
-
-            <h3>Your Choices</h3>
-            <p>
-              You can manage cookies through your browser settings, but some features of the
-              Website or app may be limited if cookies are disabled.
-            </p>
+            <AppDataDisclosure />
 
             <h2>GDPR (EU Users)</h2>
             <p>If you are in the European Union, you have the following rights:</p>
@@ -156,13 +139,6 @@ export default function PrivacyPolicyPage() {
               We implement reasonable technical, administrative, and physical safeguards to protect
               your information. No system is completely secure, so we cannot guarantee absolute
               security of data transmitted via the internet or stored on our systems.
-            </p>
-
-            <h2>Data Retention</h2>
-            <p>
-              We retain personal information only as long as necessary to provide services, comply
-              with legal obligations, resolve disputes, and enforce agreements. Data may be
-              anonymized or deleted once no longer needed.
             </p>
 
             <h2>Links to Other Websites</h2>
